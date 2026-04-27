@@ -1,0 +1,42 @@
+---
+import MarkdownLayout from '../../layouts/MarkdownLayout.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'getting-started' } },
+    { params: { slug: 'peer-setup' } },
+    { params: { slug: 'task-delegation' } },
+    { params: { slug: 'relay' } },
+    { params: { slug: 'plugin-api' } },
+  ];
+}
+
+const { slug } = Astro.params;
+
+const titles: Record<string, string> = {
+  'getting-started': 'Getting Started',
+  'peer-setup': 'Peer Setup',
+  'task-delegation': 'Task Delegation',
+  relay: 'Internet Relay',
+  'plugin-api': 'Plugin API',
+};
+
+const title = titles[slug ?? ''] ?? 'Documentation';
+---
+
+<MarkdownLayout
+  title={`${title} — IdleLink Docs`}
+  description={`IdleLink documentation: ${title}`}
+  locale="en"
+>
+  <p
+    style="background-color: hsl(var(--muted)); border-radius: var(--radius); padding: 1rem 1.25rem; color: hsl(var(--muted-foreground));"
+  >
+    This page is a placeholder. Full documentation for <strong>{title}</strong> will be published
+    before the v1.0 launch.
+  </p>
+
+  <p>
+    <a href="/docs">Back to Docs index</a>
+  </p>
+</MarkdownLayout>

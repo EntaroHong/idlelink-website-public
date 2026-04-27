@@ -1,0 +1,66 @@
+---
+import MarkdownLayout from '../layouts/MarkdownLayout.astro';
+---
+
+<MarkdownLayout
+  title="Privacy Policy"
+  description="IdleLink privacy policy — what data we collect and how we use it."
+  locale="en"
+  pubDate="2026-01-01"
+>
+  <h2>1. Overview</h2>
+  <p>
+    IdleLink ("we", "our") respects your privacy. This policy explains what data the IdleLink
+    desktop application and website collect, how it is used, and your rights.
+  </p>
+
+  <h2>2. Data Collected by the Desktop App</h2>
+  <p>
+    The IdleLink desktop application is <strong>LAN-first</strong>. By default, no data leaves
+    your local network. When the optional internet relay is enabled:
+  </p>
+  <ul>
+    <li>Peer connection metadata (IP addresses, session tokens) is transmitted through our relay server to establish peer-to-peer connections.</li>
+    <li>We do not log file contents, task payloads, or personal files.</li>
+    <li>Session tokens are ephemeral and not stored on our servers beyond the active session.</li>
+  </ul>
+
+  <h2>3. Data Collected by This Website</h2>
+  <ul>
+    <li><strong>Waitlist email addresses</strong> — collected only with your explicit consent, used solely to notify you of the v1.0 launch.</li>
+    <li><strong>Standard web server logs</strong> — IP addresses, browser UA, referrer. Retained for 30 days for security purposes.</li>
+    <li>No third-party analytics scripts are loaded on this website.</li>
+  </ul>
+
+  <h2>4. Data Sharing</h2>
+  <p>
+    We do not sell, rent, or share your personal data with third parties except as required by law.
+  </p>
+
+  <h2>5. Data Retention</h2>
+  <p>
+    Waitlist email addresses are deleted within 30 days of the v1.0 launch announcement.
+    You may request deletion at any time by emailing
+    <a href="mailto:privacy@idlelink.app">privacy@idlelink.app</a>.
+  </p>
+
+  <h2>6. Your Rights (GDPR / PIPA)</h2>
+  <p>
+    You have the right to access, correct, or delete any personal data we hold about you.
+    Contact <a href="mailto:privacy@idlelink.app">privacy@idlelink.app</a> for any requests.
+  </p>
+
+  <h2>7. Changes</h2>
+  <p>
+    We may update this policy. Material changes will be announced via the waitlist email
+    and this page. Continued use of IdleLink after changes constitutes acceptance.
+  </p>
+
+  <h2>8. Contact</h2>
+  <p>
+    <a href="mailto:privacy@idlelink.app">privacy@idlelink.app</a>
+  </p>
+
+  <hr />
+  <p><em>This policy is a placeholder draft. Legal review recommended before v1.0 public launch.</em></p>
+</MarkdownLayout>

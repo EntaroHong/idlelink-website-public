@@ -1,0 +1,39 @@
+---
+import MarkdownLayout from '../../layouts/MarkdownLayout.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { slug: 'why-idle-compute-matters' } },
+  ];
+}
+
+const { slug } = Astro.params;
+
+const posts: Record<string, { title: string; date: string; content?: string }> = {
+  'why-idle-compute-matters': {
+    title: 'Why Idle Compute Matters',
+    date: '2026-04-27',
+  },
+};
+
+const post = posts[slug ?? ''];
+const title = post?.title ?? 'Blog Post';
+const date = post?.date;
+---
+
+<MarkdownLayout
+  title={`${title} — IdleLink Blog`}
+  description={`${title} — IdleLink Blog`}
+  locale="en"
+  pubDate={date}
+>
+  <p
+    style="background-color: hsl(var(--muted)); border-radius: var(--radius); padding: 1rem 1.25rem; color: hsl(var(--muted-foreground));"
+  >
+    Full article coming soon.
+  </p>
+
+  <p>
+    <a href="/blog">Back to Blog</a>
+  </p>
+</MarkdownLayout>

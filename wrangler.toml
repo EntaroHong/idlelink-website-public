@@ -1,0 +1,11 @@
+name = "idlelink-website"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "./dist"
+
+# Cloudflare Pages 배포 설정
+# GitHub Actions 연동 시 아래 환경변수 설정 필요:
+#   CLOUDFLARE_ACCOUNT_ID — CF 대시보드 우측 하단 Account ID
+#   CLOUDFLARE_API_TOKEN  — Pages:Edit 권한 포함 API 토큰
+
+[env.production]
+name = "idlelink-website"

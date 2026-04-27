@@ -1,0 +1,303 @@
+---
+import '../styles/global.css';
+import { SITE_URL, t, type Locale, getAlternateLocale, localePath } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  ogImage?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description,
+  locale = 'en',
+  ogImage = '/og-default.png',
+  canonical,
+} = Astro.props;
+
+const tr = t(locale);
+const altLocale = getAlternateLocale(locale);
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
+const ogImageURL = new URL(ogImage, SITE_URL).href;
+---
+
+<!doctype html>
+<html lang={locale} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- hreflang -->
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={new URL(localePath('en', Astro.url.pathname.replace(/^\/ko/, '')), SITE_URL).href}
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href={new URL(localePath('ko', Astro.url.pathname.replace(/^\/ko/, '')), SITE_URL).href}
+    />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', SITE_URL).href} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content={tr.site_name} />
+    <meta property="og:locale" content={locale === 'ko' ? 'ko_KR' : 'en_US'} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Favicon (placeholder — 디자이너 최종 전달 후 교체) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts: Inter (Latin) + Pretendard (Korean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Pretendard CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+
+    <!-- Theme init script — runs before paint to avoid flash -->
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('idlelink-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-50 w-full border-b"
+      style="background-color: hsl(var(--background) / 0.85); backdrop-filter: blur(12px); border-color: hsl(var(--border));"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
+        <!-- Logo -->
+        <a
+          href={localePath(locale, '/')}
+          class="flex items-center gap-2 font-semibold text-lg"
+          style="color: hsl(var(--foreground));"
+          aria-label="IdleLink home"
+        >
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="hsl(var(--primary))" />
+            <path
+              d="M8 14h4m0 0V9m0 5v5m4-8v3m0 0v5m0-5h4"
+              stroke="hsl(var(--primary-foreground))"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>IdleLink</span>
+        </a>
+
+        <!-- Nav desktop -->
+        <nav
+          class="hidden md:flex items-center gap-6 text-sm font-medium"
+          style="color: hsl(var(--muted-foreground));"
+          aria-label="Main navigation"
+        >
+          <a href={localePath(locale, '/features')} class="hover:text-foreground transition-colors"
+            >{tr.nav.features}</a
+          >
+          <a href={localePath(locale, '/pricing')} class="hover:text-foreground transition-colors"
+            >{tr.nav.pricing}</a
+          >
+          <a href={localePath(locale, '/download')} class="hover:text-foreground transition-colors"
+            >{tr.nav.download}</a
+          >
+          <a href={localePath(locale, '/docs')} class="hover:text-foreground transition-colors"
+            >{tr.nav.docs}</a
+          >
+          <a href={localePath(locale, '/blog')} class="hover:text-foreground transition-colors"
+            >{tr.nav.blog}</a
+          >
+        </nav>
+
+        <!-- Right controls -->
+        <div class="flex items-center gap-3">
+          <!-- Lang toggle -->
+          <a
+            href={altLocale === 'ko' ? '/ko/' : '/'}
+            class="rounded-md px-2 py-1 text-xs font-medium border transition-colors"
+            style="border-color: hsl(var(--border)); color: hsl(var(--muted-foreground));"
+            aria-label="Switch language"
+          >
+            {altLocale === 'ko' ? '한국어' : 'English'}
+          </a>
+
+          <!-- Theme toggle -->
+          <button
+            id="theme-toggle"
+            class="rounded-md p-2 transition-colors"
+            style="color: hsl(var(--muted-foreground));"
+            aria-label="Toggle theme"
+          >
+            <!-- Sun icon (shown in dark mode) -->
+            <svg
+              id="icon-sun"
+              class="hidden dark:block w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+            <!-- Moon icon (shown in light mode) -->
+            <svg
+              id="icon-moon"
+              class="block dark:hidden w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Download CTA -->
+          <a
+            href={localePath(locale, '/download')}
+            class="hidden sm:inline-flex items-center rounded-lg px-4 py-2 text-sm font-semibold transition-all"
+            style="background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground));"
+          >
+            {tr.nav.download}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="border-t mt-24"
+      style="border-color: hsl(var(--border)); background-color: hsl(var(--card));"
+    >
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <!-- Brand col -->
+          <div class="col-span-2 md:col-span-1">
+            <div class="flex items-center gap-2 font-semibold mb-3" style="color: hsl(var(--foreground));">
+              <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect width="28" height="28" rx="7" fill="hsl(var(--primary))" />
+                <path
+                  d="M8 14h4m0 0V9m0 5v5m4-8v3m0 0v5m0-5h4"
+                  stroke="hsl(var(--primary-foreground))"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              IdleLink
+            </div>
+            <p class="text-sm" style="color: hsl(var(--muted-foreground));"
+              >{tr.footer.tagline}</p
+            >
+          </div>
+
+          <!-- Product links -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-3"
+              style="color: hsl(var(--muted-foreground));">{tr.footer.links_product}</p>
+            <ul class="space-y-2 text-sm" style="color: hsl(var(--foreground));">
+              <li><a href={localePath(locale, '/features')} class="hover:opacity-70 transition-opacity">{tr.nav.features}</a></li>
+              <li><a href={localePath(locale, '/pricing')} class="hover:opacity-70 transition-opacity">{tr.nav.pricing}</a></li>
+              <li><a href={localePath(locale, '/download')} class="hover:opacity-70 transition-opacity">{tr.nav.download}</a></li>
+              <li><a href={localePath(locale, '/docs')} class="hover:opacity-70 transition-opacity">{tr.nav.docs}</a></li>
+            </ul>
+          </div>
+
+          <!-- Company links -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-3"
+              style="color: hsl(var(--muted-foreground));">{tr.footer.links_company}</p>
+            <ul class="space-y-2 text-sm" style="color: hsl(var(--foreground));">
+              <li><a href={localePath(locale, '/about')} class="hover:opacity-70 transition-opacity">{tr.nav.about}</a></li>
+              <li><a href={localePath(locale, '/blog')} class="hover:opacity-70 transition-opacity">{tr.nav.blog}</a></li>
+              <li>
+                <a
+                  href="https://github.com/IdleLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:opacity-70 transition-opacity"
+                >GitHub</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Legal links -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider mb-3"
+              style="color: hsl(var(--muted-foreground));">{tr.footer.links_legal}</p>
+            <ul class="space-y-2 text-sm" style="color: hsl(var(--foreground));">
+              <li><a href={localePath(locale, '/privacy')} class="hover:opacity-70 transition-opacity">{tr.meta.privacy_title.split(' —')[0]}</a></li>
+              <li><a href={localePath(locale, '/terms')} class="hover:opacity-70 transition-opacity">{tr.meta.terms_title.split(' —')[0]}</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="mt-10 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-xs"
+          style="border-color: hsl(var(--border)); color: hsl(var(--muted-foreground));"
+        >
+          <p>&copy; {tr.footer.copyright}</p>
+          <p>Built with Astro + Cloudflare Pages</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Theme toggle script -->
+    <script>
+      const btn = document.getElementById('theme-toggle');
+      btn?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('idlelink-theme', isDark ? 'dark' : 'light');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+ * IdleLink Design Tokens
+ * Apple Bright (default) + Midnight (dark) — idlelink.app 홈페이지용
+ * 원본: frontend/src/index.css 에서 직접 이식
+ */
+
+@layer base {
+  /* Apple Bright */
+  :root,
+  .light {
+    --background: 210 20% 98%;
+    --foreground: 222 20% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 20% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 20% 11%;
+    --primary: 217 91% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 14% 95%;
+    --secondary-foreground: 222 20% 11%;
+    --muted: 210 15% 94%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 210 30% 93%;
+    --accent-foreground: 217 91% 30%;
+    --destructive: 4 85% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 217 91% 55%;
+    --radius: 0.75rem;
+    --shadow-sm: 0 1px 2px 0 hsl(220 20% 20% / 0.04);
+    --shadow: 0 1px 3px 0 hsl(220 20% 20% / 0.06), 0 1px 2px -1px hsl(220 20% 20% / 0.04);
+    --shadow-md: 0 4px 10px -2px hsl(220 20% 20% / 0.08), 0 2px 4px -2px hsl(220 20% 20% / 0.04);
+  }
+
+  /* Midnight */
+  .dark {
+    --background: 240 18% 7%;
+    --foreground: 220 15% 95%;
+    --card: 240 15% 10%;
+    --card-foreground: 220 15% 95%;
+    --popover: 240 15% 10%;
+    --popover-foreground: 220 15% 95%;
+    --primary: 258 89% 70%;
+    --primary-foreground: 240 18% 7%;
+    --secondary: 240 14% 22%;
+    --secondary-foreground: 220 15% 95%;
+    --muted: 240 12% 14%;
+    --muted-foreground: 220 9% 65%;
+    --accent: 258 45% 28%;
+    --accent-foreground: 220 15% 95%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 14% 28%;
+    --input: 240 14% 28%;
+    --ring: 258 89% 70%;
+    --radius: 0.75rem;
+    --shadow-sm: 0 1px 2px 0 hsl(258 50% 4% / 0.5);
+    --shadow: 0 2px 6px -1px hsl(258 50% 4% / 0.4), 0 1px 2px -1px hsl(258 50% 4% / 0.3);
+    --shadow-md: 0 6px 16px -4px hsl(258 50% 4% / 0.45), 0 3px 6px -2px hsl(258 50% 4% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family:
+      -apple-system, BlinkMacSystemFont, "SF Pro Display",
+      "Pretendard", "Apple SD Gothic Neo",
+      "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  }
+
+  body,
+  body * {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: none;
+    ring: 2px solid hsl(var(--ring));
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted) / 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.4);
+    border-radius: 4px;
+    border: 2px solid hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.7);
+  }
+}

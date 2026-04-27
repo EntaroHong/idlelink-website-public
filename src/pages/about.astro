@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../lib/i18n';
+
+const locale = 'en';
+const tr = t(locale);
+---
+
+<BaseLayout title={tr.meta.about_title} description={tr.meta.home_description} locale={locale}>
+  <section class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <h1
+      class="text-4xl font-bold tracking-tight mb-6"
+      style="color: hsl(var(--foreground));"
+    >
+      About IdleLink
+    </h1>
+
+    <div class="space-y-6 text-base leading-relaxed" style="color: hsl(var(--foreground));">
+      <p>
+        IdleLink started as a weekend project: why are three perfectly capable PCs sitting idle
+        while one laptop fans out on a long video encode?
+      </p>
+      <p>
+        The answer is friction. Distributed computing frameworks exist, but they require server
+        configuration, cloud accounts, or a CS degree to operate. IdleLink removes that friction
+        entirely. Install on any Windows machine, and it discovers peers on your LAN in seconds.
+      </p>
+      <p>
+        The architecture is deliberately peer-equal — no dedicated master server, no single point
+        of failure. The lightest machine coordinates, the heaviest machine works. When the heavy
+        machine is offline, the next one picks up automatically.
+      </p>
+      <p>
+        IdleLink is built by a solo developer and aims to stay lean, privacy-first, and
+        LAN-native. The relay is optional. The plugin API is open. The binary is self-contained.
+      </p>
+    </div>
+
+    <div
+      class="mt-16 rounded-xl border p-8"
+      style="background-color: hsl(var(--card)); border-color: hsl(var(--border));"
+    >
+      <h2 class="text-lg font-semibold mb-4" style="color: hsl(var(--foreground));">Contact</h2>
+      <p class="text-sm" style="color: hsl(var(--muted-foreground));">
+        Questions, feedback, partnership inquiries:
+        <a
+          href="mailto:hello@idlelink.app"
+          class="ml-1 font-medium"
+          style="color: hsl(var(--primary));"
+        >hello@idlelink.app</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

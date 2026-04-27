@@ -1,0 +1,163 @@
+---
+import type { Locale } from '../lib/i18n';
+import { t, localePath } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const tr = t(locale);
+---
+
+<section
+  class="relative overflow-hidden py-24 sm:py-32 lg:py-40"
+  style="background-color: hsl(var(--background));"
+>
+  <!-- Background glow decoration -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 pointer-events-none"
+  >
+    <div
+      class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full opacity-20 blur-3xl"
+      style="background: radial-gradient(ellipse, hsl(var(--primary)) 0%, transparent 70%);"
+    ></div>
+  </div>
+
+  <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+    <!-- Badge -->
+    <div class="inline-flex items-center rounded-full px-4 py-1.5 text-xs font-semibold mb-8 border"
+      style="background-color: hsl(var(--accent)); color: hsl(var(--accent-foreground)); border-color: hsl(var(--border));"
+    >
+      {tr.hero.badge}
+    </div>
+
+    <!-- Headline -->
+    <h1
+      class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6"
+      style="color: hsl(var(--foreground));"
+    >
+      {tr.hero.headline}
+    </h1>
+
+    <!-- Subheadline -->
+    <p
+      class="text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto mb-10"
+      style="color: hsl(var(--muted-foreground));"
+    >
+      {tr.hero.subheadline}
+    </p>
+
+    <!-- Email signup form -->
+    <form
+      id="waitlist-form"
+      class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-6"
+      action="#"
+      method="post"
+      novalidate
+    >
+      <input
+        type="email"
+        name="email"
+        id="waitlist-email"
+        required
+        placeholder={tr.hero.email_placeholder}
+        class="flex-1 rounded-lg px-4 py-3 text-sm border focus:outline-none transition-colors"
+        style="background-color: hsl(var(--card)); border-color: hsl(var(--border)); color: hsl(var(--foreground));"
+        aria-label="Email address"
+      />
+      <button
+        type="submit"
+        class="rounded-lg px-6 py-3 text-sm font-semibold transition-all hover:opacity-90 active:scale-95 whitespace-nowrap"
+        style="background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground));"
+      >
+        {tr.hero.email_submit}
+      </button>
+    </form>
+
+    <p class="text-xs" style="color: hsl(var(--muted-foreground));">
+      {tr.hero.email_note}
+    </p>
+
+    <!-- Secondary CTA -->
+    <div class="mt-8">
+      <a
+        href={localePath(locale, '/features')}
+        class="inline-flex items-center gap-2 text-sm font-medium transition-opacity hover:opacity-70"
+        style="color: hsl(var(--primary));"
+      >
+        {tr.hero.cta_secondary}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Diagram / visual placeholder -->
+  <div class="mx-auto mt-20 max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div
+      class="rounded-2xl border overflow-hidden shadow-md"
+      style="border-color: hsl(var(--border)); background-color: hsl(var(--card));"
+      aria-label="IdleLink peer network diagram placeholder"
+    >
+      <!-- Peer network illustration — SVG placeholder (디자이너가 실제 앱 스크린샷으로 교체) -->
+      <div
+        class="flex items-center justify-center h-64 sm:h-80"
+        style="background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);"
+      >
+        <div class="text-center">
+          <svg
+            width="80"
+            height="80"
+            viewBox="0 0 80 80"
+            fill="none"
+            class="mx-auto mb-4 opacity-40"
+            aria-hidden="true"
+          >
+            <!-- Node 1 -->
+            <rect x="0" y="28" width="24" height="24" rx="6" fill="hsl(var(--primary))" />
+            <!-- Node 2 (center) -->
+            <rect x="28" y="10" width="24" height="24" rx="6" fill="hsl(var(--primary))" opacity="0.8" />
+            <!-- Node 3 -->
+            <rect x="56" y="28" width="24" height="24" rx="6" fill="hsl(var(--primary))" />
+            <!-- Node 4 -->
+            <rect x="28" y="46" width="24" height="24" rx="6" fill="hsl(var(--primary))" opacity="0.6" />
+            <!-- Lines -->
+            <line x1="24" y1="40" x2="28" y2="22" stroke="hsl(var(--primary))" stroke-width="1.5" stroke-dasharray="4 2" />
+            <line x1="52" y1="22" x2="56" y2="40" stroke="hsl(var(--primary))" stroke-width="1.5" stroke-dasharray="4 2" />
+            <line x1="28" y1="58" x2="24" y2="40" stroke="hsl(var(--primary))" stroke-width="1.5" stroke-dasharray="4 2" />
+            <line x1="56" y1="40" x2="52" y2="58" stroke="hsl(var(--primary))" stroke-width="1.5" stroke-dasharray="4 2" />
+          </svg>
+          <p class="text-sm font-medium" style="color: hsl(var(--muted-foreground));">
+            {locale === 'ko' ? '앱 스크린샷 — 출시 전 업데이트 예정' : 'App screenshot — updated at launch'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const emailInput = document.getElementById('waitlist-email') as HTMLInputElement | null;
+    const email = emailInput?.value?.trim();
+    if (!email) return;
+
+    // TODO: 운영자가 AWS SES endpoint 연결 후 실제 fetch 교체
+    // 현재는 클라이언트-side placeholder
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement | null;
+    if (btn) {
+      btn.textContent = '✓';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+    }
+    if (emailInput) {
+      emailInput.value = '';
+      emailInput.placeholder = email;
+    }
+  });
+</script>
